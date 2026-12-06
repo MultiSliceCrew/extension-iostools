@@ -21,6 +21,7 @@
 		<file name="${IOSTOOLS_DIR}/src/app/Documents.mm" />
 		<file name="${IOSTOOLS_DIR}/src/device/Device.mm" />
 		<file name="${IOSTOOLS_DIR}/src/device/Accessibility.mm" />
+		<file name="${IOSTOOLS_DIR}/src/device/Memory.mm" />
 		<file name="${IOSTOOLS_DIR}/src/ui/Screen.mm" />
 		<file name="${IOSTOOLS_DIR}/src/ui/Alert.mm" />
 		<file name="${IOSTOOLS_DIR}/src/ui/Clipboard.mm" />

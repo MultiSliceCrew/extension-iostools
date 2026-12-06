@@ -12,6 +12,10 @@ typedef void (*iostools_event_callback)(const char *payload);
 void iostools_set_event_callback(iostools_event_callback callback);
 void iostools_free(char *ptr);
 
+double iostools_memory_available(void);
+double iostools_memory_footprint(void);
+double iostools_memory_resident(void);
+double iostools_memory_peak_resident(void);
 char *iostools_device_name(void);
 char *iostools_device_model(void);
 char *iostools_device_localized_model(void);

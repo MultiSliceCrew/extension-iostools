@@ -26,6 +26,7 @@ Classes are grouped in packages under `ios` (`ios.app`, `ios.device`, `ios.ui`, 
 | `ios.app.Documents` | Pick files from the Files app (copied into the app), export files to Files and other apps, read and clear the `Documents/Inbox` folder |
 | `ios.app.Notifications` | Local notifications, cancel, clear and foreground presentation |
 | `ios.device.Device` | Name, model, machine identifier, iOS version, battery, thermal state, low power mode, memory, CPU count, locale, language, region, timezone, orientation |
+| `ios.device.Memory` | Memory footprint, how much more the app can use before iOS stops it (`os_proc_available_memory`), the limit, a pressure level, peak resident memory, memory warnings and a `canAllocate` check |
 | `ios.device.Accessibility` | VoiceOver, Switch Control, reduce motion and transparency, bold text, darker colors, invert colors, grayscale, mono audio, captions, font scale, dark mode, announcements and change events |
 | `ios.ui.Screen` | Brightness, keep screen awake, scale, size, safe area insets, max FPS, screen recording detection, screenshot, recording and brightness events |
 | `ios.ui.Alert` | Native alerts, action sheets, confirm dialogs and text prompts |
@@ -180,6 +181,16 @@ Documents.export([Paths.documents + "/replay.json"]);
 ```
 
 Types can be extensions, MIME types or UTIs. Picked files are copied to `tmp/iostools-picked`, or to the folder you pass.
+
+### Memory
+
+```haxe
+Memory.startMonitoring();
+Memory.onWarning.add(() -> trace(Memory.report()));
+if (!Memory.canAllocate(width * height * 4)) trace("load a smaller texture");
+```
+
+`footprint` is the number iOS uses to end apps that take too much memory, and `available` is what is left before that happens (iOS 13 and later).
 
 ## Events
 

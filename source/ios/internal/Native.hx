@@ -14,6 +14,10 @@ extern class Native
 	@:native("iostools::take") static function take(ptr:RawPointer<Char>):String;
 	@:native("iostools::setEventCallback") static function setEventCallback(callback:Callable<ConstCharStar->Void>):Void;
 
+	@:native("iostools_memory_available") static function memoryAvailable():Float;
+	@:native("iostools_memory_footprint") static function memoryFootprint():Float;
+	@:native("iostools_memory_resident") static function memoryResident():Float;
+	@:native("iostools_memory_peak_resident") static function memoryPeakResident():Float;
 	@:native("iostools_device_name") static function deviceName():RawPointer<Char>;
 	@:native("iostools_device_model") static function deviceModel():RawPointer<Char>;
 	@:native("iostools_device_localized_model") static function deviceLocalizedModel():RawPointer<Char>;
