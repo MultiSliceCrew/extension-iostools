@@ -14,6 +14,14 @@ extern class Native
 	@:native("iostools::take") static function take(ptr:RawPointer<Char>):String;
 	@:native("iostools::setEventCallback") static function setEventCallback(callback:Callable<ConstCharStar->Void>):Void;
 
+	@:native("iostools_crash_install") static function crashInstall():Bool;
+	@:native("iostools_crash_installed_state") static function crashInstalled():Bool;
+	@:native("iostools_crash_set_context") static function crashSetContext(context:ConstCharStar):Void;
+	@:native("iostools_crash_pending") static function crashPending():RawPointer<Char>;
+	@:native("iostools_crash_archive") static function crashArchive():RawPointer<Char>;
+	@:native("iostools_crash_directory_path") static function crashDirectory():RawPointer<Char>;
+	@:native("iostools_crash_test") static function crashTest(kind:Int):Void;
+
 	@:native("iostools_memory_available") static function memoryAvailable():Float;
 	@:native("iostools_memory_footprint") static function memoryFootprint():Float;
 	@:native("iostools_memory_resident") static function memoryResident():Float;

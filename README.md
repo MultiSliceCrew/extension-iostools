@@ -24,6 +24,7 @@ Classes are grouped in packages under `ios` (`ios.app`, `ios.device`, `ios.ui`, 
 | `ios.app.Paths` | Documents, Library, Caches, Application Support, tmp and bundle paths, free/total disk space, exclude files from iCloud backup |
 | `ios.app.Share` | Native share sheet for text, links and files |
 | `ios.app.Documents` | Pick files from the Files app (copied into the app), export files to Files and other apps, read and clear the `Documents/Inbox` folder |
+| `ios.app.CrashReporter` | Saves native crashes (signals and Objective-C exceptions) with a backtrace to `Documents/crashes`, so they can be read on the next launch |
 | `ios.app.Notifications` | Local notifications, cancel, clear and foreground presentation |
 | `ios.device.Device` | Name, model, machine identifier, iOS version, battery, thermal state, low power mode, memory, CPU count, locale, language, region, timezone, orientation |
 | `ios.device.Memory` | Memory footprint, how much more the app can use before iOS stops it (`os_proc_available_memory`), the limit, a pressure level, peak resident memory, memory warnings and a `canAllocate` check |
@@ -191,6 +192,17 @@ if (!Memory.canAllocate(width * height * 4)) trace("load a smaller texture");
 ```
 
 `footprint` is the number iOS uses to end apps that take too much memory, and `available` is what is left before that happens (iOS 13 and later).
+
+### Crash reports
+
+```haxe
+CrashReporter.install();
+var last = CrashReporter.collect();
+if (last != null) trace('The last run crashed:\n${last.text}');
+CrashReporter.setContext('loading the title screen');
+```
+
+Call `install` as early as you can. The report is written when the app crashes and moved to `Documents/crashes/crash-<date>.log` by `collect` or `archive`. With file sharing on, those files show up in the Files app. `setContext` adds a line about what the game was doing.
 
 ## Events
 

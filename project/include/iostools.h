@@ -12,6 +12,14 @@ typedef void (*iostools_event_callback)(const char *payload);
 void iostools_set_event_callback(iostools_event_callback callback);
 void iostools_free(char *ptr);
 
+bool iostools_crash_install(void);
+bool iostools_crash_installed_state(void);
+void iostools_crash_set_context(const char *context);
+char *iostools_crash_pending(void);
+char *iostools_crash_archive(void);
+char *iostools_crash_directory_path(void);
+void iostools_crash_test(int kind);
+
 double iostools_memory_available(void);
 double iostools_memory_footprint(void);
 double iostools_memory_resident(void);
