@@ -114,3 +114,87 @@ void iostools_audio_start_monitoring(void)
 			iostools_audio_observer = [[IOSToolsAudioObserver alloc] init];
 	});
 }
+
+char *iostools_audio_latency_info(void)
+{
+	AVAudioSession *session = [AVAudioSession sharedInstance];
+	NSString *route = @"unknown";
+	NSString *routeName = @"";
+	BOOL bluetooth = NO;
+	BOOL wired = NO;
+	BOOL speaker = NO;
+	BOOL usb = NO;
+	BOOL airplay = NO;
+
+	AVAudioSessionPortDescription *output = session.currentRoute.outputs.firstObject;
+	if (output != nil)
+	{
+		NSString *port = output.portType;
+		routeName = output.portName ?: @"";
+		if ([port isEqualToString:AVAudioSessionPortBuiltInSpeaker] || [port isEqualToString:AVAudioSessionPortBuiltInReceiver])
+		{
+			route = @"speaker";
+			speaker = YES;
+		}
+		else if ([port isEqualToString:AVAudioSessionPortHeadphones])
+		{
+			route = @"wired";
+			wired = YES;
+		}
+		else if ([port isEqualToString:AVAudioSessionPortBluetoothA2DP] || [port isEqualToString:AVAudioSessionPortBluetoothHFP] || [port isEqualToString:AVAudioSessionPortBluetoothLE])
+		{
+			route = @"bluetooth";
+			bluetooth = YES;
+		}
+		else if ([port isEqualToString:AVAudioSessionPortUSBAudio])
+		{
+			route = @"usb";
+			usb = YES;
+		}
+		else if ([port isEqualToString:AVAudioSessionPortAirPlay])
+		{
+			route = @"airplay";
+			airplay = YES;
+		}
+		else if ([port isEqualToString:AVAudioSessionPortHDMI])
+		{
+			route = @"hdmi";
+		}
+		else if ([port isEqualToString:AVAudioSessionPortCarAudio])
+		{
+			route = @"car";
+		}
+	}
+
+	double outputLatency = session.outputLatency;
+	double buffer = session.IOBufferDuration;
+	NSDictionary *info = @{
+		@"route": route,
+		@"routeName": routeName,
+		@"bluetooth": @(bluetooth),
+		@"wired": @(wired),
+		@"speaker": @(speaker),
+		@"usb": @(usb),
+		@"airplay": @(airplay),
+		@"sampleRate": @(session.sampleRate),
+		@"outputLatencyMs": @(outputLatency * 1000.0),
+		@"inputLatencyMs": @(session.inputLatency * 1000.0),
+		@"bufferMs": @(buffer * 1000.0),
+		@"estimatedMs": @((outputLatency + buffer) * 1000.0),
+		@"outputChannels": @(session.outputNumberOfChannels)
+	};
+	NSData *data = [NSJSONSerialization dataWithJSONObject:info options:0 error:nil];
+	return iostools_copy(data != nil ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}");
+}
+
+bool iostools_audio_set_preferred_buffer(double seconds)
+{
+	NSError *error = nil;
+	return [[AVAudioSession sharedInstance] setPreferredIOBufferDuration:MAX(0.001, seconds) error:&error] && error == nil;
+}
+
+bool iostools_audio_set_preferred_sample_rate(double rate)
+{
+	NSError *error = nil;
+	return [[AVAudioSession sharedInstance] setPreferredSampleRate:rate error:&error] && error == nil;
+}
