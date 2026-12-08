@@ -148,12 +148,21 @@ int iostools_network_type(void);
 bool iostools_network_is_expensive(void);
 bool iostools_network_is_constrained(void);
 
+char *iostools_local_address(void);
+char *iostools_local_broadcast(void);
+char *iostools_local_addresses(void);
+bool iostools_local_network_request(int port);
+bool iostools_local_has_usage_description(void);
+
 bool iostools_audio_set_category(int category, bool mixWithOthers);
 bool iostools_audio_set_active(bool active);
 bool iostools_audio_other_audio_playing(void);
 double iostools_audio_output_volume(void);
 bool iostools_audio_headphones_connected(void);
 void iostools_audio_start_monitoring(void);
+char *iostools_audio_latency_info(void);
+bool iostools_audio_set_preferred_buffer(double seconds);
+bool iostools_audio_set_preferred_sample_rate(double rate);
 
 bool iostools_motion_available(int sensor);
 bool iostools_motion_active(int sensor);

@@ -148,6 +148,11 @@ extern class Native
 	@:native("iostools_network_is_connected") static function networkIsConnected():Bool;
 	@:native("iostools_network_type") static function networkType():Int;
 	@:native("iostools_network_is_expensive") static function networkIsExpensive():Bool;
+	@:native("iostools_local_address") static function localAddress():RawPointer<Char>;
+	@:native("iostools_local_broadcast") static function localBroadcast():RawPointer<Char>;
+	@:native("iostools_local_addresses") static function localAddresses():RawPointer<Char>;
+	@:native("iostools_local_network_request") static function localNetworkRequest(port:Int):Bool;
+	@:native("iostools_local_has_usage_description") static function localHasUsageDescription():Bool;
 	@:native("iostools_network_is_constrained") static function networkIsConstrained():Bool;
 
 	@:native("iostools_audio_set_category") static function audioSetCategory(category:Int, mixWithOthers:Bool):Bool;
@@ -156,6 +161,9 @@ extern class Native
 	@:native("iostools_audio_output_volume") static function audioOutputVolume():Float;
 	@:native("iostools_audio_headphones_connected") static function audioHeadphonesConnected():Bool;
 	@:native("iostools_audio_start_monitoring") static function audioStartMonitoring():Void;
+	@:native("iostools_audio_latency_info") static function audioLatencyInfo():RawPointer<Char>;
+	@:native("iostools_audio_set_preferred_buffer") static function audioSetPreferredBuffer(seconds:Float):Bool;
+	@:native("iostools_audio_set_preferred_sample_rate") static function audioSetPreferredSampleRate(rate:Float):Bool;
 	@:native("iostools_motion_available") static function motionAvailable(sensor:Int):Bool;
 	@:native("iostools_motion_active") static function motionActive(sensor:Int):Bool;
 	@:native("iostools_motion_start") static function motionStart(sensor:Int, interval:Float):Void;

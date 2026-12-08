@@ -35,6 +35,7 @@
 		<file name="${IOSTOOLS_DIR}/src/media/Audio.mm" />
 		<file name="${IOSTOOLS_DIR}/src/media/Speech.mm" />
 		<file name="${IOSTOOLS_DIR}/src/net/Network.mm" />
+		<file name="${IOSTOOLS_DIR}/src/net/LocalNetwork.mm" />
 		<file name="${IOSTOOLS_DIR}/src/security/Permissions.mm" />
 		<file name="${IOSTOOLS_DIR}/src/security/Biometrics.mm" />
 		<file name="${IOSTOOLS_DIR}/src/security/Keychain.mm" />
