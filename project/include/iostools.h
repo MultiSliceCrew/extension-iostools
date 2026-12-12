@@ -172,6 +172,13 @@ double iostools_motion_value(int sensor, int index);
 void iostools_motion_set_shake_detection(bool enabled, double threshold);
 void iostools_motion_stop_all(void);
 
+void iostools_gestures_set_mode(int mode);
+int iostools_gestures_mode(void);
+bool iostools_gestures_has_home_indicator(void);
+bool iostools_gestures_home_indicator_hidden(void);
+double iostools_performance_cpu_usage(void);
+int iostools_performance_thread_count(void);
+
 bool iostools_flashlight_available(void);
 bool iostools_flashlight_is_on(void);
 double iostools_flashlight_level(void);

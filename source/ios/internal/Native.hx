@@ -172,6 +172,13 @@ extern class Native
 	@:native("iostools_motion_set_shake_detection") static function motionSetShakeDetection(enabled:Bool, threshold:Float):Void;
 	@:native("iostools_motion_stop_all") static function motionStopAll():Void;
 
+	@:native("iostools_gestures_set_mode") static function gesturesSetMode(mode:Int):Void;
+	@:native("iostools_gestures_mode") static function gesturesMode():Int;
+	@:native("iostools_gestures_has_home_indicator") static function gesturesHasHomeIndicator():Bool;
+	@:native("iostools_gestures_home_indicator_hidden") static function gesturesHomeIndicatorHidden():Bool;
+	@:native("iostools_performance_cpu_usage") static function performanceCpuUsage():Float;
+	@:native("iostools_performance_thread_count") static function performanceThreadCount():Int;
+
 	@:native("iostools_flashlight_available") static function flashlightAvailable():Bool;
 	@:native("iostools_flashlight_is_on") static function flashlightIsOn():Bool;
 	@:native("iostools_flashlight_level") static function flashlightLevel():Float;
