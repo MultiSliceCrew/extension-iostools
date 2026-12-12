@@ -29,6 +29,8 @@ Classes are grouped in packages under `ios` (`ios.app`, `ios.device`, `ios.ui`, 
 | `ios.device.Device` | Name, model, machine identifier, iOS version, battery, thermal state, low power mode, memory, CPU count, locale, language, region, timezone, orientation |
 | `ios.device.Memory` | Memory footprint, how much more the app can use before iOS stops it (`os_proc_available_memory`), the limit, a pressure level, peak resident memory, memory warnings and a `canAllocate` check |
 | `ios.device.Accessibility` | VoiceOver, Switch Control, reduce motion and transparency, bold text, darker colors, invert colors, grayscale, mono audio, captions, font scale, dark mode, announcements and change events |
+| `ios.device.Performance` | CPU used by the game, as a share of the processor or added across cores, and the thread count |
+| `ios.ui.SystemGestures` | Home indicator and edge swipes: shown, hidden, or deferred so leaving the game or opening Control Center needs a second swipe |
 | `ios.ui.Screen` | Brightness, keep screen awake, scale, size, safe area insets, max FPS, screen recording detection, screenshot, recording and brightness events |
 | `ios.ui.Alert` | Native alerts, action sheets, confirm dialogs and text prompts |
 | `ios.ui.Keyboard` | Keyboard visible state and height, change events, dismiss |
@@ -192,6 +194,16 @@ if (!Memory.canAllocate(width * height * 4)) trace("load a smaller texture");
 ```
 
 `footprint` is the number iOS uses to end apps that take too much memory, and `available` is what is left before that happens (iOS 13 and later).
+
+### System gestures
+
+```haxe
+SystemGestures.push(DEFERRED);
+SystemGestures.pop();
+trace(SystemGestures.hasHomeIndicator + ' ' + Performance.cpuUsage + '%');
+```
+
+`DEFERRED` stops a quick swipe from the bottom or top edge from closing the game or pulling down Control Center in the middle of a song: the first swipe only shows the indicator, and a second one does the system action. `push` and `pop` restore the previous mode, so gameplay can defer gestures and menus get them back.
 
 ### Crash reports
 
